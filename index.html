@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đêm Hội Trăng Rằm Việt Nam</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #ffd477;
+    --cream: #fff0c9;
+    --purple: #211536;
+    --dark: #130e25;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #55406d, #211631 55%, #100d20);
+    color: white;
+    min-height: 100vh;
+}
+
+/* KHUNG WEBSITE */
+
+.website {
+    width: 94%;
+    max-width: 1250px;
+    min-height: 90vh;
+    margin: 25px auto;
+    border: 2px solid #d6a956;
+    border-radius: 22px;
+    overflow: hidden;
+    background: rgba(25, 18, 43, 0.96);
+    box-shadow: 0 0 35px #0008;
+    position: relative;
+}
+
+/* THANH TRÊN CÙNG */
+
+.topbar {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    background: #160f29;
+    border-bottom: 1px solid #d6a95655;
+}
+
+.sound {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+}
+
+.sound button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 22px;
+}
+
+.sound input {
+    width: 110px;
+    accent-color: var(--gold);
+}
+
+.login-area {
+    display: flex;
+    gap: 10px;
+}
+
+.login-area button {
+    border: 1px solid var(--gold);
+    padding: 9px 18px;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.login-area button:first-child {
+    background: var(--gold);
+    color: #241630;
+    font-weight: bold;
+}
+
+/* TIÊU ĐỀ */
+
+.hero {
+    text-align: center;
+    padding: 35px 15px 25px;
+    position: relative;
+}
+
+.moon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: #ffe5a2;
+    margin: 0 auto 15px;
+    box-shadow: 0 0 40px #ffdc8b;
+    position: relative;
+}
+
+.moon::after {
+    content: "";
+    width: 76px;
+    height: 76px;
+    background: #302044;
+    border-radius: 50%;
+    position: absolute;
+    left: 25px;
+    top: -8px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 58px);
+    color: var(--gold);
+    text-shadow: 0 0 20px #ffca69;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e4d9ed;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* MENU */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background: #ffffff08;
+    border-top: 1px solid #d6a95655;
+    border-bottom: 1px solid #d6a95655;
+}
+
+.menu button {
+    background: transparent;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 25px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.menu button:hover,
+.menu button.active {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: #ffd47718;
+}
+
+/* NỘI DUNG */
+
+.content {
+    padding: 30px;
+    min-height: 480px;
+}
+
+.tab {
+    display: none;
+}
+
+.tab.active {
+    display: block;
+    animation: fade .4s;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #d7cce2;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* DANH SÁCH LỒNG ĐÈN */
+
+.lantern-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.lantern-card {
+    background: linear-gradient(145deg, #49365e, #281c3c);
+    border: 1px solid #d6a95666;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: center;
+    transition: .3s;
+    overflow: hidden;
+}
+
+.lantern-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px #0007;
+    border-color: var(--gold);
+}
+
+.lantern-image {
+    height: 155px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 90px;
+    background: radial-gradient(circle, #ffd47720, transparent 70%);
+}
+
+.lantern-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.lantern-card p {
+    color: #e3d9e9;
+    line-height: 1.7;
+    font-size: 14px;
+    min-height: 90px;
+}
+
+.lantern-card button {
+    margin-top: 15px;
+    padding: 9px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+/* KHUNG FORM */
+
+.panel {
+    background: #302342;
+    border: 1px solid #d6a95666;
+    border-radius: 18px;
+    padding: 22px;
+    margin-top: 22px;
+}
+
+.panel h3 {
+    color: var(--gold);
+    margin-bottom: 15px;
+    font-family: Georgia, serif;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #f2e6f5;
+    margin-bottom: 15px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #ffffff40;
+    background: #1b142c;
+    color: white;
+    outline: none;
+    width: 100%;
+}
+
+.field textarea {
+    min-height: 100px;
+}
+
+.action {
+    background: linear-gradient(120deg, #ffe4a5, #e9ad58);
+    border: none;
+    color: #271a32;
+    border-radius: 25px;
+    padding: 12px 23px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.preview {
+    margin-top: 20px;
+    min-height: 120px;
+    border: 1px dashed var(--gold);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--gold);
+}
+
+/* HỒ SƠ */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #443354;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 28px;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+/* KỶ NIỆM */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.memory {
+    padding: 20px;
+    background: #443354;
+    border-radius: 15px;
+    line-height: 1.7;
+    border: 1px solid #ffffff20;
+}
+
+/* ĐĂNG NHẬP */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    background: #302342;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+}
+
+.modal-box h2 {
+    text-align: center;
+    color: var(--gold);
+    margin-bottom: 22px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    border: 1px solid #ffffff40;
+    background: #1b142c;
+    color: white;
+}
+
+.close {
+    float: right;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* CHÂN TRANG */
+
+.footer {
+    text-align: center;
+    padding: 22px;
+    color: #c9b8d7;
+    border-top: 1px solid #d6a95655;
+    font-size: 13px;
+}
+
+.toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 13px 22px;
+    border-radius: 25px;
+    background: var(--gold);
+    color: #25172e;
+    z-index: 200;
+}
+
+@media(max-width:800px) {
+    .lantern-grid { grid-template-columns: repeat(2, 1fr); }
+    .memory-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width:550px) {
+    .website {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .topbar {
+        height: auto;
+        padding: 14px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .lantern-grid,
+    .memory-grid,
+    .form-grid,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .content { padding: 20px 14px; }
+    .menu button { padding: 10px 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="website">
+
+    <!-- THANH ĐIỀU KHIỂN TRÊN CÙNG -->
+
+    <header class="topbar">
+
+        <div class="sound">
+            <button onclick="toggleSound()" id="soundButton">♪</button>
+            <span>Âm thanh</span>
+            <input type="range" id="volume" min="0" max="100" value="44">
+            <span id="volumeText">44%</span>
+        </div>
+
+        <div class="login-area">
+            <button onclick="openModal('login')">Đăng nhập</button>
+            <button onclick="openModal('register')">Đăng ký</button>
+        </div>
+
+    </header>
+
+    <!-- TIÊU ĐỀ WEBSITE -->
+
+    <section class="hero">
+
+        <div class="moon"></div>
+
+        <h1>Đêm Rằm Việt Nam</h1>
+
+        <p>
+            Khám phá vẻ đẹp của những chiếc lồng đèn truyền thống,
+            trải nghiệm sáng tạo và lưu giữ những giá trị văn hóa
+            đặc sắc của Tết Trung Thu Việt Nam.
+        </p>
+
+    </section>
+
+    <!-- MENU CHÍNH -->
+
+    <nav class="menu">
+
+        <button class="active" onclick="showTab('explore',this)">
+            🏮 Khám phá
+        </button>
+
+        <button onclick="showTab('create',this)">
+            🎨 Sáng tạo
+        </button>
+
+        <button onclick="showTab('gallery',this)">
+            🌕 Triển lãm
+        </button>
+
+        <button onclick="showTab('memory',this)">
+            📸 Kỷ niệm
+        </button>
+
+        <button onclick="showTab('profile',this)">
+            👤 Hồ sơ
+        </button>
+
+    </nav>
+
+    <main class="content">
+
+        <!-- KHÁM PHÁ -->
+
+        <section class="tab active" id="explore">
+
+            <h2 class="title">🏮 Khám phá các loại lồng đèn</h2>
+
+            <p class="description">
+                Mỗi chiếc lồng đèn là một nét đẹp riêng,
+                mang theo những câu chuyện và ý nghĩa văn hóa
+                của người Việt trong dịp Tết Trung Thu.
+            </p>
+
+            <div class="lantern-grid">
+
+                <div class="lantern-card">
+                    <div class="lantern-image">⭐</div>
+                    <h3>Đèn ông sao</h3>
+                    <p>
+                        Chiếc đèn năm cánh quen thuộc, thường xuất hiện
+                        trong đêm Trung Thu. Được làm từ tre và giấy màu,
+                        tượng trưng cho niềm vui tuổi thơ.
+                    </p>
+                    <button onclick="readInfo('Đèn ông sao')">Tìm hiểu thêm</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🐟</div>
+                    <h3>Đèn cá chép</h3>
+                    <p>
+                        Mang hình dáng cá chép với màu sắc rực rỡ,
+                        thể hiện ước mong may mắn, chăm chỉ
+                        và vươn tới những điều tốt đẹp.
+                    </p>
+                    <button onclick="readInfo('Đèn cá chép')">Tìm hiểu thêm</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🦋</div>
+                    <h3>Đèn bươm bướm</h3>
+                    <p>
+                        Được tạo hình với đôi cánh nhiều màu sắc,
+                        mang vẻ đẹp nhẹ nhàng, sinh động
+                        và đầy sức sáng tạo.
+                    </p>
+                    <button onclick="readInfo('Đèn bươm bướm')">Tìm hiểu thêm</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🏮</div>
+                    <h3>Đèn kéo quân</h3>
+                    <p>
+                        Loại đèn đặc biệt với các hình ảnh chuyển động
+                        bên trong, tạo nên nét độc đáo
+                        trong nghệ thuật làm đèn truyền thống.
+                    </p>
+                    <button onclick="readInfo('Đèn kéo quân')">Tìm hiểu thêm</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🌸</div>
+                    <h3>Đèn hoa sen</h3>
+                    <p>
+                        Lấy cảm hứng từ hoa sen Việt Nam,
+                        có hình dáng thanh tao, nhẹ nhàng
+                        và màu sắc trang nhã.
+                    </p>
+                    <button onclick="readInfo('Đèn hoa sen')">Tìm hiểu thêm</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🐇</div>
+                    <h3>Đèn thỏ ngọc</h3>
+                    <p>
+                        Gắn với hình ảnh chú thỏ trên cung trăng,
+                        mang đến không khí cổ tích
+                        và sự đáng yêu cho đêm rằm.
+                    </p>
+                    <button onclick="readInfo('Đèn thỏ ngọc')">Tìm hiểu thêm</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SÁNG TẠO -->
+
+        <section class="tab" id="create">
+
+            <h2 class="title">🎨 Sáng tạo lồng đèn</h2>
+
+            <p class="description">
+                Tự do lựa chọn kiểu dáng, màu sắc và bối cảnh
+                để tạo ra một ý tưởng lồng đèn độc đáo.
+            </p>
+
+            <div class="panel">
+
+                <div class="form-grid">
+
+                    <label class="field">
+                        Loại lồng đèn
+                        <select id="kind">
+                            <option>Đèn ông sao</option>
+                            <option>Đèn cá chép</option>
+                            <option>Đèn bươm bướm</option>
+                            <option>Đèn kéo quân</option>
+                            <option>Đèn hoa sen</option>
+                            <option>Đèn thỏ ngọc</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        Màu sắc
+                        <select id="color">
+                            <option>Đỏ vàng</option>
+                            <option>Hồng</option>
+                            <option>Xanh</option>
+                            <option>Tím</option>
+                            <option>Nhiều màu</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        Bối cảnh
+                        <select id="scene">
+                            <option>Đêm trăng rằm</option>
+                            <option>Phố đèn lồng</option>
+                            <option>Sân trường</option>
+                            <option>Khu vườn cổ tích</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        Tên tác phẩm
+                        <input id="artName" placeholder="Tên lồng đèn...">
+                    </label>
+
+                </div>
+
+                <label class="field">
+                    Chi tiết đặc biệt
+                    <textarea id="detail" placeholder="Mô tả ý tưởng của bạn..."></textarea>
+                </label>
+
+                <button class="action" onclick="createLantern()">
+                    ✨ Tạo ý tưởng
+                </button>
+
+                <div class="preview" id="preview">
+                    🏮 Tác phẩm của bạn sẽ xuất hiện tại đây
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRIỂN LÃM -->
+
+        <section class="tab" id="gallery">
+
+            <h2 class="title">🌕 Triển lãm Trung Thu</h2>
+
+            <p class="description">
+                Cùng chiêm ngưỡng những tác phẩm sáng tạo
+                và bình chọn cho sản phẩm yêu thích.
+            </p>
+
+            <div class="lantern-grid">
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🏮</div>
+                    <h3>Sắc màu tuổi thơ</h3>
+                    <p>Những chiếc lồng đèn nhiều màu sắc trong ngày hội.</p>
+                    <button onclick="vote(this)">♡ Bình chọn</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🌕</div>
+                    <h3>Đêm hội trăng rằm</h3>
+                    <p>Không gian Trung Thu rực rỡ dưới ánh trăng.</p>
+                    <button onclick="vote(this)">♡ Bình chọn</button>
+                </div>
+
+                <div class="lantern-card">
+                    <div class="lantern-image">🎨</div>
+                    <h3>Ý tưởng sáng tạo</h3>
+                    <p>Những tác phẩm mang phong cách độc đáo.</p>
+                    <button onclick="vote(this)">♡ Bình chọn</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- KỶ NIỆM -->
+
+        <section class="tab" id="memory">
+
+            <h2 class="title">📸 Kho kỷ niệm</h2>
+
+            <p class="description">
+                Nơi lưu giữ những khoảnh khắc đáng nhớ
+                trong quá trình chuẩn bị và tổ chức ngày hội.
+            </p>
+
+            <div class="memory-grid" id="memoryList">
+
+                <div class="memory">
+                    📷 <h3>Chuẩn bị ngày hội</h3>
+                    Cùng nhau lên ý tưởng và trang trí.
+                </div>
+
+                <div class="memory">
+                    ✂️ <h3>Làm lồng đèn</h3>
+                    Những giờ phút sáng tạo cùng bạn bè.
+                </div>
+
+                <div class="memory">
+                    🌕 <h3>Đêm hội trăng rằm</h3>
+                    Khoảnh khắc vui vẻ dưới ánh trăng.
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <h3>Chia sẻ kỷ niệm</h3>
+
+                <textarea id="memoryText"
+                    placeholder="Viết kỷ niệm của bạn..."
+                    style="width:100%;height:100px;padding:12px;background:#1b142c;color:white;border-radius:10px">
+                </textarea>
+
+                <button class="action" onclick="addMemory()">
+                    Đăng kỷ niệm
+                </button>
+            </div>
+
+        </section>
+
+        <!-- HỒ SƠ -->
+
+        <section class="tab" id="profile">
+
+            <h2 class="title">👤 Hồ sơ cá nhân</h2>
+
+            <p class="description">
+                Theo dõi hoạt động trải nghiệm của bạn.
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong id="username">Khách</strong>
+                    Tài khoản
+                </div>
+
+                <div class="stat">
+                    <strong id="points">0</strong>
+                    Điểm trải nghiệm
+                </div>
+
+                <div class="stat">
+                    <strong id="votes">0</strong>
+                    Lượt bình chọn
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        🏮 ĐÊM RẰM VIỆT NAM 🏮
+        <br><br>
+        Gìn giữ và lan tỏa vẻ đẹp văn hóa Trung Thu Việt Nam
+    </footer>
+
+</div>
+
+<!-- HỘP ĐĂNG NHẬP -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2 id="modalTitle">Đăng nhập</h2>
+
+        <input id="loginName" placeholder="Tên tài khoản">
+
+        <input id="loginPassword" type="password" placeholder="Mật khẩu">
+
+        <button class="action" style="width:100%" onclick="login()">
+            Xác nhận
+        </button>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* CHUYỂN TAB */
+
+function showTab(id, button) {
+
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.classList.remove("active");
+    });
+
+    document.querySelectorAll(".menu button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+
+}
+
+/* THÔNG BÁO */
+
+function notify(message) {
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2500);
+
+}
+
+/* ĐĂNG NHẬP */
+
+function openModal(type) {
+
+    document.getElementById("modalTitle").textContent =
+        type === "register" ? "Đăng ký tài khoản" : "Đăng nhập";
+
+    document.getElementById("loginModal").classList.add("show");
+
+}
+
+function closeModal() {
+    document.getElementById("loginModal").classList.remove("show");
+}
+
+function login() {
+
+    const name = document.getElementById("loginName").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!name || !password) {
+        notify("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    document.getElementById("username").textContent = name;
+
+    closeModal();
+
+    notify("Xin chào " + name + "!");
+
+}
+
+/* TÌM HIỂU LỒNG ĐÈN */
+
+function readInfo(name) {
+    notify("Bạn đang khám phá " + name);
+}
+
+/* TẠO Ý TƯỞNG */
+
+let points = 0;
+let votes = 0;
+
+function createLantern() {
+
+    const kind = document.getElementById("kind").value;
+    const color = document.getElementById("color").value;
+    const scene = document.getElementById("scene").value;
+
+    const name = document.getElementById("artName").value.trim()
+        || "Chiếc lồng đèn của em";
+
+    const detail = document.getElementById("detail").value;
+
+    const preview = document.getElementById("preview");
+
+    const title = document.createElement("h3");
+    title.textContent = name;
+
+    const info = document.createElement("p");
+    info.textContent = kind + " - " + color + " - " + scene;
+
+    const description = document.createElement("p");
+    description.textContent = detail;
+
+    preview.replaceChildren(title, info, description);
+
+    points += 10;
+    document.getElementById("points").textContent = points;
+
+    notify("Tạo ý tưởng thành công!");
+
+}
+
+/* BÌNH CHỌN */
+
+function vote(button) {
+
+    if (button.dataset.voted === "true") {
+        notify("Bạn đã bình chọn sản phẩm này!");
+        return;
+    }
+
+    button.dataset.voted = "true";
+    button.textContent = "♥ Đã bình chọn";
+
+    votes += 1;
+    points += 2;
+
+    document.getElementById("votes").textContent = votes;
+    document.getElementById("points").textContent = points;
+
+    notify("Bình chọn thành công!");
+
+}
+
+/* KỶ NIỆM */
+
+function addMemory() {
+
+    const input = document.getElementById("memoryText");
+    const content = input.value.trim();
+
+    if (!content) {
+        notify("Vui lòng nhập nội dung!");
+        return;
+    }
+
+    const item = document.createElement("div");
+    item.className = "memory";
+
+    const title = document.createElement("h3");
+    title.textContent = "🌙 Kỷ niệm mới";
+
+    const text = document.createElement("p");
+    text.textContent = content;
+
+    item.append(title, text);
+
+    document.getElementById("memoryList").prepend(item);
+
+    input.value = "";
+
+    notify("Đã đăng kỷ niệm!");
+
+}
+
+/* ÂM LƯỢNG */
+
+document.getElementById("volume").addEventListener("input", function() {
+
+    document.getElementById("volumeText").textContent =
+        this.value + "%";
+
+});
+
+function toggleSound() {
+
+    const button = document.getElementById("soundButton");
+
+    button.textContent =
+        button.textContent === "♪" ? "🔇" : "♪";
+
+    notify("Đã thay đổi chế độ âm thanh");
+
+}
+
+</script>
+
+</body>
+</html>
